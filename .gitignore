@@ -1,3 +1,31 @@
+# Dependencies
+/node_modules
+/vendor
+
+# Build output / compiled assets
+/public/build
+/public/hot
+/public/storage
+dist
+dist-ssr
+/bootstrap/ssr
+
+# Laravel runtime
+/storage/*.key
+/storage/pail
+.phpunit.result.cache
+.phpunit.cache
+Homestead.json
+Homestead.yaml
+auth.json
+
+# Environment & secrets
+.env
+.env.backup
+.env.production
+.env.*.local
+*.local
+
 # Logs
 logs
 *.log
@@ -7,14 +35,16 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# Caches / tooling
+/.phpactor.json
+.vite
 
 # Editor directories and files
-.vscode/*
-!.vscode/extensions.json
+/.fleet
+/.nova
+/.vscode/*
+!/.vscode/extensions.json
+/.zed
 .idea
 .DS_Store
 *.suo
@@ -22,3 +52,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Firebase
+.firebase
