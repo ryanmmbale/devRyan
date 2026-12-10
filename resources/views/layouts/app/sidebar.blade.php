@@ -41,6 +41,8 @@
             <flux:spacer />
 
             <div class="flex items-center gap-2">
+                <x-ui.todo-menu size="sm" />
+
                 <x-ui.icon-button
                     :href="route('home')"
                     target="_blank"
