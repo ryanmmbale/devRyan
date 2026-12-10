@@ -41,6 +41,8 @@
                 </flux:tooltip>
             </flux:navbar>
 
+            <x-ui.theme-toggle size="sm" class="me-2" />
+
             <x-desktop-user-menu />
         </flux:header>
 
