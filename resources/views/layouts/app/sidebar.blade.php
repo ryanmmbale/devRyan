@@ -38,7 +38,22 @@
 
             <flux:spacer />
 
-            <x-ui.theme-toggle size="sm" class="me-2" />
+            <div class="flex items-center gap-2">
+                <x-ui.icon-button
+                    :href="route('home')"
+                    target="_blank"
+                    rel="noopener"
+                    size="sm"
+                    :label="__('Preview the site')"
+                >
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 4h6v6M20 4l-8 8" />
+                        <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                    </svg>
+                </x-ui.icon-button>
+
+                <x-ui.theme-toggle size="sm" />
+            </div>
 
             <flux:dropdown position="top" align="end" class="lg:hidden">
                 <flux:profile
