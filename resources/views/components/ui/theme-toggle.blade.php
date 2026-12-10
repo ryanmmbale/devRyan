@@ -27,15 +27,11 @@
         open: false,
         choice: 'system',
         init() {
-            try {
-                this.choice = window.localStorage.getItem('flux.appearance') || 'system';
-            } catch {
-                this.choice = 'system';
-            }
+            this.choice = window.devRyan?.currentAppearance() ?? 'system';
         },
         select(value) {
             this.choice = value;
-            window.Flux?.applyAppearance(value);
+            window.devRyan?.setAppearance(value);
             this.close();
         },
         close() {
