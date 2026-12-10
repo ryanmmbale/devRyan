@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+|--------------------------------------------------------------------------
+| Palette
+|--------------------------------------------------------------------------
+| The raw values from the design handoff. The `-base` tokens are the only
+| ones that change between light and dark; everything else is a constant
+| shared by both themes.
+*/
+
+:root {
+    color-scheme: light;
+
+    --paper-base: #f6f1e9;
+    --surface-base: #fbf7f1;
+    --line-base: #e4d6c8;
+    --ink-base: #7a0b10;
+    --text-base: #3e2425;
+    --muted-base: #6b4a4c;
+    --script-base: #b3123b;
+
+    /* Splash cursor accent, read by resources/js/splash-cursor.js. */
+    --splash: #b3123b;
+
+    --crimson: #7a0b10;
+    --crimson-tile: #8e1419;
+    --crimson-line: #a3262c;
+    --crimson-chip: #c2575c;
+    --on-crimson: #fff7f0;
+    --on-crimson-soft: #f9e6e6;
+    --on-crimson-muted: #f2ccce;
+    --script-on-crimson: #f5a27a;
+    --orange: #e86a33;
+    --on-orange: #2a0a0b;
+}
+
+.dark {
+    color-scheme: dark;
+
+    --paper-base: #140a0b;
+    --surface-base: #1f1213;
+    --line-base: #3a2426;
+    --ink-base: #fff7f0;
+    --text-base: #e9dcda;
+    --muted-base: #bfa6a7;
+    --script-base: #f5a27a;
+
+    --splash: #e86a33;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Surface contexts
+|--------------------------------------------------------------------------
+| Sections and tiles re-point the semantic tokens at the palette for the
+| surface they sit on. Because the tokens are inlined into the utilities
+| (see `@theme inline` below), the same markup — `bg-surface text-ink
+| border-line` — renders correctly on paper, on crimson and on orange, so
+| components never need a per-surface variant.
+*/
+
+:root,
+.ctx-paper {
+    --paper: var(--paper-base);
+    --surface: var(--surface-base);
+    --line: var(--line-base);
+    --ink: var(--ink-base);
+    --text: var(--text-base);
+    --muted: var(--muted-base);
+    --script: var(--script-base);
+    --chip-line: var(--line-base);
+}
+
+.ctx-crimson {
+    --paper: var(--crimson);
+    --surface: var(--crimson-tile);
+    --line: var(--crimson-line);
+    --ink: var(--on-crimson);
+    --text: var(--on-crimson-soft);
+    --muted: var(--on-crimson-muted);
+    --script: var(--script-on-crimson);
+    --chip-line: var(--crimson-chip);
+}
+
+.ctx-orange {
+    --paper: var(--orange);
+    --surface: var(--orange);
+    --line: var(--on-orange);
+    --ink: var(--on-orange);
+    --text: var(--on-orange);
+    --muted: var(--on-orange);
+    --script: var(--on-orange);
+    --chip-line: var(--on-orange);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Theme
+|--------------------------------------------------------------------------
+| `inline` matters: it compiles `bg-paper` to `background-color: var(--paper)`
+| rather than to a variable resolved once on `:root`, which is what lets the
+| surface contexts above re-point a token for their own subtree.
+*/
+
+@theme inline {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+    --font-script: 'Pinyon Script', 'Apple Chancery', cursive;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --color-paper: var(--paper);
+    --color-surface: var(--surface);
+    --color-line: var(--line);
+    --color-ink: var(--ink);
+    --color-text: var(--text);
+    --color-muted: var(--muted);
+    --color-script: var(--script);
+    --color-chip-line: var(--chip-line);
+
+    --color-crimson: var(--crimson);
+    --color-crimson-tile: var(--crimson-tile);
+    --color-crimson-line: var(--crimson-line);
+    --color-on-crimson: var(--on-crimson);
+    --color-on-crimson-soft: var(--on-crimson-soft);
+    --color-on-crimson-muted: var(--on-crimson-muted);
+    --color-orange: var(--orange);
+    --color-on-orange: var(--on-orange);
+
+    --text-eyebrow: 0.8125rem;
+    --tracking-eyebrow: 0.12em;
+    --radius-tile: 1.75rem;
+    --radius-card: 1.25rem;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Flux theme (admin)
+|--------------------------------------------------------------------------
+| The admin is Flux's own components, themed rather than restyled. Crimson is
+| too dark to sit on a dark background, so dark mode uses orange as the accent.
+| Flux's base grey is remapped to a warm neutral so it reads with the paper.
+*/
+
+@theme {
+    --color-zinc-50: #fafaf9;
+    --color-zinc-100: #f5f5f4;
+    --color-zinc-200: #e7e5e4;
+    --color-zinc-300: #d6d3d1;
+    --color-zinc-400: #a8a29e;
+    --color-zinc-500: #78716c;
+    --color-zinc-600: #57534e;
+    --color-zinc-700: #44403c;
+    --color-zinc-800: #292524;
+    --color-zinc-900: #1c1917;
+    --color-zinc-950: #0c0a09;
+
+    --color-accent: #7a0b10;
+    --color-accent-content: #7a0b10;
+    --color-accent-foreground: #ffffff;
+}
+
+@layer theme {
+    .dark {
+        --color-accent: #e86a33;
+        --color-accent-content: #e86a33;
+        --color-accent-foreground: #2a0a0b;
+    }
+}
+
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--line, currentColor);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply !mb-0 !leading-tight;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
