@@ -9,12 +9,22 @@ export default defineConfig({
             input: [
                 'resources/css/app.css',
                 'resources/js/app.js',
+                'resources/js/site.js',
                 'resources/js/passkeys.js',
             ],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
+                bunny('Inter', {
                     weights: [400, 500, 600],
+                }),
+                bunny('Anton', {
+                    weights: [400],
+                }),
+                bunny('Pinyon Script', {
+                    weights: [400],
+                }),
+                bunny('JetBrains Mono', {
+                    weights: [400, 500],
                 }),
             ],
         }),
