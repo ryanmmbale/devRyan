@@ -21,6 +21,11 @@
                     <x-ui.nav-link :href="$link['href']" :current="$link['current']">{{ $link['label'] }}</x-ui.nav-link>
                 @endforeach
 
+                {{-- Only ever seen by a signed-in admin; visitors get the design as drawn. --}}
+                @auth
+                    <x-ui.pill :href="route('dashboard')" variant="primary" wire:navigate>{{ __('Dashboard') }}</x-ui.pill>
+                @endauth
+
                 <x-ui.pill :href="$home.'#contact'">{{ __('Contact') }}</x-ui.pill>
             </nav>
 
@@ -56,6 +61,10 @@
             @foreach ($links as $link)
                 <x-ui.nav-link :href="$link['href']" :current="$link['current']" class="text-lg">{{ $link['label'] }}</x-ui.nav-link>
             @endforeach
+
+            @auth
+                <x-ui.pill :href="route('dashboard')" variant="primary" class="mt-2" wire:navigate>{{ __('Dashboard') }}</x-ui.pill>
+            @endauth
 
             <x-ui.pill :href="$home.'#contact'" class="mt-2">{{ __('Contact') }}</x-ui.pill>
         </x-ui.container>
