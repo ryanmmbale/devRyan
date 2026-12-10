@@ -51,8 +51,8 @@
     >
         <span class="sr-only">{{ __('Theme') }}</span>
 
-        <x-site.theme-icon name="moon" class="size-5 dark:hidden" />
-        <x-site.theme-icon name="sun" class="hidden size-5 dark:block" />
+        <x-ui.theme-icon name="moon" class="size-5 dark:hidden" />
+        <x-ui.theme-icon name="sun" class="hidden size-5 dark:block" />
     </button>
 
     <div
@@ -71,7 +71,7 @@
                 x-on:click="select('{{ $option['value'] }}')"
                 class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[0.9375rem] font-medium text-ink hover:bg-paper focus-visible:bg-paper focus-visible:outline-none"
             >
-                <x-site.theme-icon :name="$option['value']" class="size-4 shrink-0" />
+                <x-ui.theme-icon :name="$option['value']" class="size-4 shrink-0" />
 
                 <span class="flex-1">{{ $option['label'] }}</span>
 

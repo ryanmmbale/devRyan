@@ -9,22 +9,22 @@
 @endphp
 
 <header x-data="{ open: false }" {{ $attributes->class(['relative']) }}>
-    <x-site.container class="flex flex-wrap items-center justify-between gap-4 py-6">
+    <x-ui.container class="flex flex-wrap items-center justify-between gap-4 py-6">
         <a href="{{ route('home') }}" wire:navigate aria-label="{{ config('app.name') }}, {{ __('home') }}" class="inline-flex min-h-[44px] items-center">
-            <x-site.logo :height="30" />
+            <x-ui.logo :height="30" />
         </a>
 
         <div class="flex items-center gap-2">
             {{-- Desktop --}}
             <nav aria-label="{{ __('Primary') }}" class="hidden items-center gap-7 md:flex">
                 @foreach ($links as $link)
-                    <x-site.nav-link :href="$link['href']" :current="$link['current']">{{ $link['label'] }}</x-site.nav-link>
+                    <x-ui.nav-link :href="$link['href']" :current="$link['current']">{{ $link['label'] }}</x-ui.nav-link>
                 @endforeach
 
-                <x-site.pill :href="$home.'#contact'">{{ __('Contact') }}</x-site.pill>
+                <x-ui.pill :href="$home.'#contact'">{{ __('Contact') }}</x-ui.pill>
             </nav>
 
-            <x-site.theme-toggle />
+            <x-ui.theme-toggle />
 
             {{-- Mobile --}}
             <button
@@ -41,7 +41,7 @@
                 </svg>
             </button>
         </div>
-    </x-site.container>
+    </x-ui.container>
 
     <nav
         id="site-mobile-nav"
@@ -52,12 +52,12 @@
         x-on:click="open = false"
         class="md:hidden"
     >
-        <x-site.container class="flex flex-col items-start gap-2 border-t border-line py-4">
+        <x-ui.container class="flex flex-col items-start gap-2 border-t border-line py-4">
             @foreach ($links as $link)
-                <x-site.nav-link :href="$link['href']" :current="$link['current']" class="text-lg">{{ $link['label'] }}</x-site.nav-link>
+                <x-ui.nav-link :href="$link['href']" :current="$link['current']" class="text-lg">{{ $link['label'] }}</x-ui.nav-link>
             @endforeach
 
-            <x-site.pill :href="$home.'#contact'" class="mt-2">{{ __('Contact') }}</x-site.pill>
-        </x-site.container>
+            <x-ui.pill :href="$home.'#contact'" class="mt-2">{{ __('Contact') }}</x-ui.pill>
+        </x-ui.container>
     </nav>
 </header>

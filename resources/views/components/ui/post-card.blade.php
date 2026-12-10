@@ -22,7 +22,7 @@
         <span class="font-mono text-eyebrow text-muted">{{ implode(' · ', $meta) }}</span>
     @endif
 
-    <x-site.heading :level="3" size="card" class="group-hover:underline">{{ $title }}</x-site.heading>
+    <x-ui.heading :level="3" size="card" class="group-hover:underline">{{ $title }}</x-ui.heading>
 
     @if ($summary)
         <p class="text-base leading-relaxed">{{ $summary }}</p>

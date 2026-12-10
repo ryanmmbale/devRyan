@@ -17,6 +17,6 @@
             {{ $slot }}
         </main>
 
-        <x-site.footer />
+        <x-ui.footer />
     </body>
 </html>

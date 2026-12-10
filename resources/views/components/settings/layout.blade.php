@@ -9,12 +9,16 @@
 
     <flux:separator class="md:hidden" />
 
-    <div class="flex-1 self-stretch max-md:pt-6">
-        <flux:heading>{{ $heading ?? '' }}</flux:heading>
-        <flux:subheading>{{ $subheading ?? '' }}</flux:subheading>
+    {{-- Flux keeps the controls; the surface and headings are ours. --}}
+    <x-ui.tile class="flex-1 self-stretch max-md:mt-6">
+        <x-ui.heading :level="2" size="card">{{ $heading ?? '' }}</x-ui.heading>
 
-        <div class="mt-5 w-full max-w-lg">
+        @if (filled($subheading ?? null))
+            <p class="mt-2 text-base leading-relaxed text-muted">{{ $subheading }}</p>
+        @endif
+
+        <div class="mt-6 w-full max-w-lg">
             {{ $slot }}
         </div>
-    </div>
+    </x-ui.tile>
 </div>

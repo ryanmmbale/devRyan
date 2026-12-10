@@ -1,17 +1,17 @@
 <div>
-    <x-site.masthead>
-        <x-site.eyebrow>{{ __('Notes and build logs') }}</x-site.eyebrow>
+    <x-ui.masthead>
+        <x-ui.eyebrow>{{ __('Notes and build logs') }}</x-ui.eyebrow>
 
-        <x-site.heading :level="1" size="section" class="max-w-[900px]">
-            {{ __('Things I learned') }} <x-site.script>{{ __('the long way.') }}</x-site.script>
-        </x-site.heading>
-    </x-site.masthead>
+        <x-ui.heading :level="1" size="section" class="max-w-[900px]">
+            {{ __('Things I learned') }} <x-ui.script>{{ __('the long way.') }}</x-ui.script>
+        </x-ui.heading>
+    </x-ui.masthead>
 
-    <x-site.section>
+    <x-ui.section>
         @if (filled($posts))
             <div class="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))]">
                 @foreach ($posts as $post)
-                    <x-site.post-card
+                    <x-ui.post-card
                         :title="$post['title']"
                         :summary="$post['summary']"
                         :date="$post['date']"
@@ -23,12 +23,12 @@
         @else
             <p class="text-[1.1875rem] leading-relaxed text-muted">{{ __('Nothing published yet. Check back soon.') }}</p>
         @endif
-    </x-site.section>
+    </x-ui.section>
 
-    <x-site.section tone="crimson">
+    <x-ui.section tone="crimson">
         <div class="flex flex-col items-start gap-6">
-            <x-site.heading :level="2">{{ __('Have a project') }} <x-site.script>{{ __('in mind?') }}</x-site.script></x-site.heading>
-            <x-site.button :href="rtrim(route('home'), '/').'/#contact'">{{ __('Get in touch') }}</x-site.button>
+            <x-ui.heading :level="2">{{ __('Have a project') }} <x-ui.script>{{ __('in mind?') }}</x-ui.script></x-ui.heading>
+            <x-ui.button :href="rtrim(route('home'), '/').'/#contact'">{{ __('Get in touch') }}</x-ui.button>
         </div>
-    </x-site.section>
+    </x-ui.section>
 </div>

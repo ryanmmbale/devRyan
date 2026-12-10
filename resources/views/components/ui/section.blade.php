@@ -12,7 +12,7 @@
     'ctx-paper' => $tone === 'paper',
     'ctx-crimson' => $tone === 'crimson',
 ]) }}>
-    <x-site.container class="py-20 md:py-28">
+    <x-ui.container class="py-20 md:py-28">
         {{ $slot }}
-    </x-site.container>
+    </x-ui.container>
 </section>

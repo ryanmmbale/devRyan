@@ -17,17 +17,17 @@
         <canvas data-splash-canvas aria-hidden="true" class="pointer-events-none absolute inset-0 z-5 block size-full"></canvas>
     @endif
 
-    <x-site.header />
+    <x-ui.header />
 
-    <x-site.container class="relative flex flex-col gap-8 py-20 pb-24 md:py-24 md:pb-28">
+    <x-ui.container class="relative flex flex-col gap-8 py-20 pb-24 md:py-24 md:pb-28">
         {{ $slot }}
-    </x-site.container>
+    </x-ui.container>
 
     @isset($tools)
         <div class="relative border-t border-line">
-            <x-site.container class="flex flex-wrap gap-x-10 gap-y-3 py-5 font-mono text-sm text-muted">
+            <x-ui.container class="flex flex-wrap gap-x-10 gap-y-3 py-5 font-mono text-sm text-muted">
                 {{ $tools }}
-            </x-site.container>
+            </x-ui.container>
         </div>
     @endisset
 </section>

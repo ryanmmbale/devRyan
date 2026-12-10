@@ -21,7 +21,7 @@
         <div class="w-12 font-mono text-sm text-muted">{{ str_pad((string) $index, 2, '0', STR_PAD_LEFT) }}</div>
 
         <div class="flex flex-[1_1_360px] flex-col gap-1.5">
-            <x-site.heading :level="3" size="item" class="group-hover:underline">{{ $name }}</x-site.heading>
+            <x-ui.heading :level="3" size="item" class="group-hover:underline">{{ $name }}</x-ui.heading>
 
             @if ($summary)
                 <p class="text-[1.0625rem] leading-relaxed text-text">{{ $summary }}</p>
