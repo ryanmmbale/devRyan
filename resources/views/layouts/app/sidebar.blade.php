@@ -36,6 +36,8 @@
         <flux:header class="border-b border-line bg-surface">
             <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
+            <x-ui.breadcrumbs class="max-sm:hidden" />
+
             <flux:spacer />
 
             <div class="flex items-center gap-2">
