@@ -1,9 +1,16 @@
+@props([
+    'size' => 'md',
+])
+
 @php
     $options = [
         ['value' => 'light', 'label' => __('Light')],
         ['value' => 'dark', 'label' => __('Dark')],
         ['value' => 'system', 'label' => __('System')],
     ];
+
+    $trigger = $size === 'sm' ? 'size-9' : 'size-11';
+    $triggerIcon = $size === 'sm' ? 'size-4' : 'size-5';
 @endphp
 
 {{--
@@ -47,12 +54,12 @@
         x-on:click="open = ! open"
         x-bind:aria-expanded="open ? 'true' : 'false'"
         aria-haspopup="menu"
-        class="inline-flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-ink text-ink transition-transform duration-150 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+        class="inline-flex {{ $trigger }} shrink-0 items-center justify-center rounded-full border-2 border-ink text-ink transition-transform duration-150 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
         <span class="sr-only">{{ __('Theme') }}</span>
 
-        <x-ui.theme-icon name="moon" class="size-5 dark:hidden" />
-        <x-ui.theme-icon name="sun" class="hidden size-5 dark:block" />
+        <x-ui.theme-icon name="moon" class="{{ $triggerIcon }} dark:hidden" />
+        <x-ui.theme-icon name="sun" class="hidden {{ $triggerIcon }} dark:block" />
     </button>
 
     <div
