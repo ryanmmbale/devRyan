@@ -2,13 +2,14 @@
 
 namespace App\Actions;
 
+use App\Models\Setting;
 use Illuminate\Support\Collection;
 
 /**
- * Finds copy in config/portfolio.php that is still a placeholder.
+ * Finds site copy that is still a placeholder.
  *
- * These strings render live on the public site, so anything this returns is
- * currently visible to visitors — it is a publishing gap, not a saved draft.
+ * These values render live on the public site, so anything this returns is
+ * currently visible to visitors — a publishing gap, not a saved draft.
  */
 class FindUnwrittenContent
 {
@@ -24,20 +25,11 @@ class FindUnwrittenContent
      */
     public function __invoke(): Collection
     {
-        /** @var array<string, mixed> $content */
-        $content = config('portfolio', []);
+        $found = [];
 
-        $found = $this->bracketed($content, '');
-
-        foreach (self::SENTINELS as $path => $sentinel) {
-            if (data_get($content, $path) === $sentinel) {
-                $found[] = $this->entry($path, $sentinel);
-            }
-        }
-
-        foreach ((array) data_get($content, 'socials', []) as $index => $social) {
-            if (($social['url'] ?? null) === '#') {
-                $found[] = $this->entry("socials.{$index}.url", $social['label'].' link');
+        foreach (Setting::map() as $key => $value) {
+            foreach ($this->flatten($value, $key) as $entry) {
+                $found[] = $entry;
             }
         }
 
@@ -45,26 +37,51 @@ class FindUnwrittenContent
     }
 
     /**
-     * Recursively collect every string still wrapped in [square brackets].
+     * Settings hold strings, lists of strings and lists of rows, so each value
+     * is walked rather than assumed to be flat.
      *
-     * @param  array<array-key, mixed>  $node
      * @return list<array{path: string, value: string, label: string}>
      */
-    private function bracketed(array $node, string $path): array
+    private function flatten(mixed $value, string $path): array
     {
-        $found = [];
+        if (is_array($value)) {
+            $found = [];
 
-        foreach ($node as $key => $value) {
-            $here = $path === '' ? (string) $key : $path.'.'.$key;
-
-            if (is_array($value)) {
-                $found = array_merge($found, $this->bracketed($value, $here));
-            } elseif (is_string($value) && str_contains($value, '[')) {
-                $found[] = $this->entry($here, $value);
+            foreach ($value as $key => $item) {
+                $found = array_merge($found, $this->flatten($item, $path.'.'.$key));
             }
+
+            return $found;
         }
 
-        return $found;
+        if (! is_string($value)) {
+            return [];
+        }
+
+        if (str_contains($value, '[')) {
+            return [$this->entry($path, $value)];
+        }
+
+        if (($this->isSentinel($path, $value)) || $this->isEmptyLink($path, $value)) {
+            return [$this->entry($path, $value)];
+        }
+
+        return [];
+    }
+
+    private function isSentinel(string $path, string $value): bool
+    {
+        return (self::SENTINELS[$path] ?? null) === $value;
+    }
+
+    /**
+     * A social row whose URL was never filled in.
+     */
+    private function isEmptyLink(string $path, string $value): bool
+    {
+        return str_starts_with($path, 'socials.')
+            && str_ends_with($path, '.url')
+            && ($value === '#' || $value === '');
     }
 
     /**

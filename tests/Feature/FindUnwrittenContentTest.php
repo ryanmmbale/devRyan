@@ -1,30 +1,26 @@
 <?php
 
 use App\Actions\FindUnwrittenContent;
+use App\Models\Setting;
 
-test('it finds bracketed placeholders at any depth', function () {
-    config()->set('portfolio', [
-        'profile' => ['name' => 'Ryan', 'open_to' => '[Freelance]'],
-        'posts' => [
-            ['title' => 'Written', 'summary' => '[One-line summary]'],
-        ],
-    ]);
+test('it finds bracketed placeholders, including inside lists', function () {
+    Setting::put('profile.open_to', '[Freelance]');
+    Setting::put('profile.name', 'Ryan');
+    Setting::put('about.paragraphs', ['Written already.', '[Still to write.]']);
 
     $paths = (new FindUnwrittenContent)()->pluck('path');
 
     expect($paths)->toContain('profile.open_to')
-        ->toContain('posts.0.summary')
+        ->toContain('about.paragraphs.1')
         ->not->toContain('profile.name')
-        ->not->toContain('posts.0.title');
+        ->not->toContain('about.paragraphs.0');
 });
 
-test('it flags the default email and unset social links', function () {
-    config()->set('portfolio', [
-        'profile' => ['email' => 'you@yourdomain.com'],
-        'socials' => [
-            ['label' => 'GitHub', 'url' => '#'],
-            ['label' => 'LinkedIn', 'url' => 'https://linkedin.com/in/ryan'],
-        ],
+test('it flags the default email and social links that were never set', function () {
+    Setting::put('profile.email', 'you@yourdomain.com');
+    Setting::put('socials', [
+        ['label' => 'GitHub', 'url' => '#'],
+        ['label' => 'LinkedIn', 'url' => 'https://linkedin.com/in/ryan'],
     ]);
 
     $paths = (new FindUnwrittenContent)()->pluck('path');
@@ -34,19 +30,16 @@ test('it flags the default email and unset social links', function () {
         ->not->toContain('socials.1.url');
 });
 
-test('it returns nothing once every placeholder is written', function () {
-    config()->set('portfolio', [
-        'profile' => ['email' => 'ryan@example.com', 'open_to' => 'Freelance'],
-        'socials' => [['label' => 'GitHub', 'url' => 'https://github.com/ryanmmbale']],
-    ]);
+test('it returns nothing once everything is written', function () {
+    Setting::put('profile.email', 'ryan@example.com');
+    Setting::put('profile.open_to', 'Freelance');
+    Setting::put('socials', [['label' => 'GitHub', 'url' => 'https://github.com/ryanmmbale']]);
 
     expect((new FindUnwrittenContent)())->toBeEmpty();
 });
 
-test('it labels entries with a one-based index', function () {
-    config()->set('portfolio', [
-        'posts' => [['title' => 'Written'], ['title' => '[Post title]']],
-    ]);
+test('it labels list entries with a one-based index', function () {
+    Setting::put('about.paragraphs', ['Written.', '[Not written.]']);
 
-    expect((new FindUnwrittenContent)()->first()['label'])->toBe('Posts · #2 · Title');
+    expect((new FindUnwrittenContent)()->first()['label'])->toBe('About · Paragraphs · #2');
 });
