@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Actions\PublicFileUrl;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -54,19 +55,7 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
      */
     public function avatarUrl(): ?string
     {
-        if (blank($this->avatar_path)) {
-            return null;
-        }
-
-        $url = Storage::disk('public')->url($this->avatar_path);
-
-        // A local disk builds its URL from APP_URL, which is wrong the moment
-        // the app is served anywhere else — artisan serve on :8000, a tunnel,
-        // a staging domain. The path alone resolves against whatever host the
-        // page was actually loaded from. Remote disks keep their full URL.
-        return config('filesystems.disks.public.driver') === 'local'
-            ? (parse_url($url, PHP_URL_PATH) ?: $url)
-            : $url;
+        return app(PublicFileUrl::class)($this->avatar_path);
     }
 
     /**

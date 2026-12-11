@@ -4,11 +4,6 @@ use App\Models\Post;
 use App\Models\Project;
 use App\Models\Setting;
 use App\Models\User;
-use Database\Seeders\SettingSeeder;
-
-beforeEach(function () {
-    $this->seed(SettingSeeder::class);
-});
 
 test('the home page renders the hero from settings', function () {
     Setting::put('hero.headline', 'Laravel platforms. Flutter apps.');
@@ -17,6 +12,12 @@ test('the home page renders the hero from settings', function () {
         ->assertOk()
         ->assertSee('Laravel platforms. Flutter apps.')
         ->assertSee('data-splash-host', escape: false);
+});
+
+test('the site renders with nothing configured at all', function () {
+    $this->get(route('home'))->assertOk();
+    $this->get(route('projects'))->assertOk();
+    $this->get(route('writing'))->assertOk();
 });
 
 test('the work page lists published projects in order', function () {

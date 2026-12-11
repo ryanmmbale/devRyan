@@ -94,6 +94,57 @@
                         <flux:input wire:model="text.profile.timezone" :label="__('Timezone')" />
                     </x-ui.tile>
 
+                    <x-ui.tile class="flex flex-[1_1_100%] flex-col gap-5">
+                        <x-ui.eyebrow>{{ __('Portrait and CV') }}</x-ui.eyebrow>
+
+                        <div class="flex flex-wrap items-start gap-6">
+                            @if ($photo)
+                                <span class="inline-flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line">
+                                    <img src="{{ $photo->temporaryUrl() }}" alt="" class="size-full object-cover">
+                                </span>
+                            @elseif ($this->photoUrl())
+                                <span class="inline-flex size-24 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line">
+                                    <img src="{{ $this->photoUrl() }}" alt="" class="size-full object-cover">
+                                </span>
+                            @endif
+
+                            <div class="flex flex-1 flex-col gap-3">
+                                <flux:input
+                                    type="file"
+                                    wire:model="photo"
+                                    accept="image/jpeg,image/png,image/webp"
+                                    :label="__('Your photo')"
+                                    :description="__('Shown at the top of the About section. Square images work best, up to 4MB.')"
+                                />
+
+                                <flux:error name="photo" />
+
+                                <div class="flex flex-wrap items-center gap-2">
+                                    @if ($photo)
+                                        <flux:button size="sm" variant="primary" wire:click="savePhoto">{{ __('Save photo') }}</flux:button>
+                                        <flux:button size="sm" variant="ghost" wire:click="$set('photo', null)">{{ __('Cancel') }}</flux:button>
+                                    @elseif ($this->photoUrl())
+                                        <flux:button size="sm" variant="ghost" wire:click="removePhoto" wire:confirm="{{ __('Remove the photo?') }}">
+                                            {{ __('Remove photo') }}
+                                        </flux:button>
+                                    @endif
+
+                                    <flux:text class="text-sm" wire:loading wire:target="photo">{{ __('Uploading…') }}</flux:text>
+                                </div>
+                            </div>
+                        </div>
+
+                        <flux:separator variant="subtle" />
+
+                        <flux:input
+                            wire:model="text.about.cv_url"
+                            :label="__('CV link')"
+                            type="url"
+                            placeholder="https://drive.google.com/file/d/…"
+                            :description="__('Shown as a View CV button. Google Drive handles who can open it — anyone without access gets Drive\'s own request-access screen. Leave blank to hide the button.')"
+                        />
+                    </x-ui.tile>
+
                     <x-ui.tile class="flex flex-[1_1_100%] flex-col gap-4">
                         <div class="flex items-center justify-between gap-4">
                             <x-ui.eyebrow>{{ __('Stack chips') }}</x-ui.eyebrow>
