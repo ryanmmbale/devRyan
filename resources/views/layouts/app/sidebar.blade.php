@@ -29,6 +29,14 @@
             </flux:sidebar.nav>
 
             <flux:sidebar.nav>
+                <flux:sidebar.group :heading="__('Site')" class="grid">
+                    <flux:sidebar.item icon="document-text" :href="route('admin.pages')" :current="request()->routeIs('admin.pages')" wire:navigate>
+                        {{ __('Pages') }}
+                    </flux:sidebar.item>
+                </flux:sidebar.group>
+            </flux:sidebar.nav>
+
+            <flux:sidebar.nav>
                 <flux:sidebar.group :heading="__('Account')" class="grid">
                     <flux:sidebar.item icon="cog-6-tooth" :href="route('profile.edit')" :current="request()->routeIs('profile.edit', 'security.edit', 'appearance.edit')" wire:navigate>
                         {{ __('Settings') }}
@@ -72,6 +80,7 @@
             <flux:dropdown position="top" align="end" class="lg:hidden">
                 <flux:profile
                     :initials="auth()->user()->initials()"
+                    :avatar="auth()->user()->avatarUrl()"
                     icon-trailing="chevron-down"
                 />
 
@@ -82,6 +91,7 @@
                                 <flux:avatar
                                     :name="auth()->user()->name"
                                     :initials="auth()->user()->initials()"
+                                    :src="auth()->user()->avatarUrl()"
                                 />
 
                                 <div class="grid flex-1 text-start text-sm leading-tight">
