@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Project;
+use App\Models\Setting;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -16,7 +17,7 @@ new #[Layout('layouts::site')] #[Title('Work')] class extends Component
     {
         return [
             'projects' => Project::query()->published()->get(),
-            'stack' => config('portfolio.stack'),
+            'stack' => Setting::list('stack'),
         ];
     }
 };

@@ -1,13 +1,13 @@
 <div>
     {{-- Hero --}}
     <x-ui.hero>
-        <x-ui.eyebrow>{{ $profile['role'] }} · {{ $profile['location'] }}</x-ui.eyebrow>
+        <x-ui.eyebrow>{{ $site['profile.role'] }} · {{ $site['profile.location'] }}</x-ui.eyebrow>
 
         <x-ui.heading :level="1" size="hero" class="max-w-[1060px]">
-            {{ $headlines['hero'][0] }} <x-ui.script>{{ $headlines['hero'][1] }}</x-ui.script>
+            {{ $site['hero.headline'] }} <x-ui.script>{{ $site['hero.accent'] }}</x-ui.script>
         </x-ui.heading>
 
-        <p class="max-w-[620px] text-[1.1875rem] leading-relaxed">{{ $intro }}</p>
+        <p class="max-w-[620px] text-[1.1875rem] leading-relaxed">{{ $site['hero.intro'] }}</p>
 
         <div class="flex flex-wrap gap-3">
             <x-ui.button href="#work">{{ __('See my work') }}</x-ui.button>
@@ -15,7 +15,7 @@
         </div>
 
         <x-slot:tools>
-            @foreach ($tools as $tool)
+            @foreach ($site['tools'] ?? [] as $tool)
                 <span>{{ $tool }}</span>
             @endforeach
         </x-slot:tools>
@@ -84,21 +84,21 @@
 
         <div class="flex flex-wrap gap-4">
             <x-ui.tile class="flex flex-[2_1_520px] flex-col gap-4">
-                @foreach ($about as $paragraph)
+                @foreach ($site['about.paragraphs'] ?? [] as $paragraph)
                     <p class="text-[1.1875rem] leading-[1.65]">{{ $paragraph }}</p>
                 @endforeach
             </x-ui.tile>
 
             <x-ui.tile tone="orange" class="flex flex-[1_1_280px] flex-col justify-between gap-4">
                 <x-ui.eyebrow>{{ __('Now building') }}</x-ui.eyebrow>
-                <x-ui.heading :level="3" size="tile">{{ $profile['now_building'] }}</x-ui.heading>
+                <x-ui.heading :level="3" size="tile">{{ $site['profile.now_building'] }}</x-ui.heading>
             </x-ui.tile>
 
             <x-ui.tile class="flex flex-[1_1_260px] flex-col gap-4">
                 <x-ui.eyebrow>{{ __('Stack') }}</x-ui.eyebrow>
 
                 <div class="flex flex-wrap gap-2">
-                    @foreach ($stack as $item)
+                    @foreach ($site['stack'] ?? [] as $item)
                         <x-ui.chip>{{ $item }}</x-ui.chip>
                     @endforeach
                 </div>
@@ -106,13 +106,13 @@
 
             <x-ui.tile tone="paper" class="flex flex-[1_1_260px] flex-col justify-between gap-3">
                 <x-ui.eyebrow>{{ __('Based in') }}</x-ui.eyebrow>
-                <x-ui.heading :level="3" size="tile-lg">{{ $profile['location'] }}</x-ui.heading>
-                <p class="font-mono text-sm text-muted">{{ $profile['timezone'] }}</p>
+                <x-ui.heading :level="3" size="tile-lg">{{ $site['profile.location'] }}</x-ui.heading>
+                <p class="font-mono text-sm text-muted">{{ $site['profile.timezone'] }}</p>
             </x-ui.tile>
 
             <x-ui.tile class="flex flex-[1_1_260px] flex-col justify-between gap-3">
                 <x-ui.eyebrow>{{ __('Open to') }}</x-ui.eyebrow>
-                <p class="text-xl font-semibold leading-snug text-ink">{{ $profile['open_to'] }}</p>
+                <p class="text-xl font-semibold leading-snug text-ink">{{ $site['profile.open_to'] }}</p>
             </x-ui.tile>
         </div>
     </x-ui.section>
@@ -121,16 +121,16 @@
     <x-ui.section id="contact">
         <div class="flex flex-col gap-7">
             <x-ui.heading :level="2" size="display">
-                {{ $headlines['contact'][0] }} <x-ui.script>{{ $headlines['contact'][1] }}</x-ui.script>
+                {{ $site['contact.headline'] }} <x-ui.script>{{ $site['contact.accent'] }}</x-ui.script>
             </x-ui.heading>
 
             <a
-                href="mailto:{{ $profile['email'] }}"
+                href="mailto:{{ $site['profile.email'] }}"
                 class="self-start text-[clamp(1.375rem,2.6vw,2rem)] font-semibold text-ink underline decoration-orange decoration-4 underline-offset-8"
-            >{{ $profile['email'] }}</a>
+            >{{ $site['profile.email'] }}</a>
 
             <div class="flex flex-wrap gap-2.5">
-                @foreach ($socials as $social)
+                @foreach ($site['socials'] ?? [] as $social)
                     <x-ui.pill :href="$social['url']" size="md">{{ $social['label'] }}</x-ui.pill>
                 @endforeach
             </div>
