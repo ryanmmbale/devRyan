@@ -1,5 +1,5 @@
 @php
-    $profile = config('portfolio.profile');
+    $site = App\Models\Setting::map();
     $projects = App\Models\Project::query()->published()->count();
     $posts = App\Models\Post::query()->count();
     $drafts = App\Models\Post::query()->whereNull('published_at')->count();
@@ -7,7 +7,7 @@
 
 <x-layouts::app :title="__('Dashboard')">
     <x-ui.page-header :eyebrow="__('Dashboard')" size="item">
-        {{ __('Welcome back,') }} <x-ui.script>{{ str($profile['name'])->before(' ') }}</x-ui.script>
+        {{ __('Welcome back,') }} <x-ui.script>{{ str($site['profile.name'] ?? '')->before(' ') }}</x-ui.script>
 
         <x-slot:actions>
             <x-ui.pill :href="route('home')" size="md">{{ __('View site') }} &rarr;</x-ui.pill>
@@ -26,15 +26,15 @@
         <x-ui.stat
             tone="orange"
             :label="__('Now building')"
-            :value="$profile['now_building']"
+            :value="$site['profile.now_building'] ?? ''"
             basis="flex-[2_1_320px]"
         />
 
         <x-ui.stat
             tone="paper"
             :label="__('Based in')"
-            :value="$profile['location']"
-            :meta="$profile['timezone']"
+            :value="$site['profile.location'] ?? ''"
+            :meta="$site['profile.timezone'] ?? ''"
         />
     </x-ui.bento>
 
@@ -43,11 +43,11 @@
             <x-ui.eyebrow>{{ __('Content') }}</x-ui.eyebrow>
 
             <p class="text-[1.0625rem] leading-relaxed">
-                {{ __('Copy for the public site lives in config/portfolio.php. Anything still wrapped in square brackets is a placeholder waiting to be written.') }}
+                {{ __('Copy for the public site is edited under Pages. Anything still wrapped in square brackets is a placeholder waiting to be written.') }}
             </p>
 
             <div class="flex flex-wrap gap-2">
-                @foreach (config('portfolio.stack') as $item)
+                @foreach (App\Models\Setting::list('stack') as $item)
                     <x-ui.chip>{{ $item }}</x-ui.chip>
                 @endforeach
             </div>
@@ -57,8 +57,9 @@
             <x-ui.eyebrow>{{ __('Shortcuts') }}</x-ui.eyebrow>
 
             <div class="flex flex-col items-start gap-2.5">
-                <x-ui.pill :href="route('projects')">{{ __('Work') }}</x-ui.pill>
-                <x-ui.pill :href="route('writing')">{{ __('Writing') }}</x-ui.pill>
+                <x-ui.pill :href="route('admin.projects')" wire:navigate>{{ __('Work') }}</x-ui.pill>
+                <x-ui.pill :href="route('admin.posts')" wire:navigate>{{ __('Writing') }}</x-ui.pill>
+                <x-ui.pill :href="route('admin.pages')" wire:navigate>{{ __('Pages') }}</x-ui.pill>
                 <x-ui.pill :href="route('profile.edit')" wire:navigate>{{ __('Settings') }}</x-ui.pill>
             </div>
         </x-ui.tile>
