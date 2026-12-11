@@ -213,3 +213,124 @@ textarea:focus[data-flux-control],
 select:focus[data-flux-control] {
     @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
 }
+
+/*
+|--------------------------------------------------------------------------
+| Prose
+|--------------------------------------------------------------------------
+| Rich text coming out of flux:editor. Scoped to .prose-site so it never
+| touches admin chrome, and written against the semantic tokens so a post
+| reads correctly in both themes.
+*/
+
+.prose-site {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--text);
+}
+
+.prose-site > * + * {
+    margin-top: 1.25em;
+}
+
+.prose-site h2,
+.prose-site h3,
+.prose-site h4 {
+    font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-top: 2em;
+}
+
+.prose-site h2 { font-size: 1.875rem; }
+.prose-site h3 { font-size: 1.4375rem; }
+.prose-site h4 { font-size: 1.1875rem; }
+
+.prose-site a {
+    color: var(--ink);
+    text-decoration-line: underline;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+.prose-site strong { font-weight: 600; color: var(--ink); }
+
+.prose-site ul,
+.prose-site ol {
+    padding-inline-start: 1.5rem;
+}
+
+.prose-site ul { list-style: disc; }
+.prose-site ol { list-style: decimal; }
+.prose-site li + li { margin-top: 0.5em; }
+.prose-site li::marker { color: var(--muted); }
+
+.prose-site blockquote {
+    border-inline-start: 3px solid var(--orange);
+    padding-inline-start: 1.25rem;
+    color: var(--muted);
+    font-style: italic;
+}
+
+.prose-site code {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.875em;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.375rem;
+    padding: 0.125em 0.375em;
+}
+
+.prose-site pre {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: 1.25rem;
+    overflow-x: auto;
+}
+
+.prose-site pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+}
+
+.prose-site img {
+    border-radius: var(--radius-card);
+}
+
+.prose-site hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin-block: 2.5em;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Flux controls
+|--------------------------------------------------------------------------
+| Flux keeps its behaviour and accessibility; these only nudge its shapes
+| toward the site's language — pill buttons, softer fields, our hairline —
+| so the admin reads as the same product rather than a stock dashboard.
+*/
+
+[data-flux-button] {
+    border-radius: 9999px;
+}
+
+[data-flux-control]:where(input, textarea, select),
+[data-flux-input],
+[data-flux-select-button] {
+    border-radius: 0.75rem;
+}
+
+[data-flux-field] [data-flux-label] {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}

@@ -9,7 +9,6 @@
         ['value' => 'system', 'label' => __('System')],
     ];
 
-    $trigger = $size === 'sm' ? 'size-9' : 'size-11';
     $triggerIcon = $size === 'sm' ? 'size-4' : 'size-5';
 @endphp
 
@@ -28,15 +27,11 @@
         open: false,
         choice: 'system',
         init() {
-            try {
-                this.choice = window.localStorage.getItem('flux.appearance') || 'system';
-            } catch {
-                this.choice = 'system';
-            }
+            this.choice = window.devRyan?.currentAppearance() ?? 'system';
         },
         select(value) {
             this.choice = value;
-            window.Flux?.applyAppearance(value);
+            window.devRyan?.setAppearance(value);
             this.close();
         },
         close() {
@@ -48,19 +43,17 @@
     x-on:click.outside="open = false"
     {{ $attributes->class(['relative']) }}
 >
-    <button
-        type="button"
+    <x-ui.icon-button
+        :size="$size"
+        :label="__('Theme')"
         x-ref="trigger"
         x-on:click="open = ! open"
         x-bind:aria-expanded="open ? 'true' : 'false'"
         aria-haspopup="menu"
-        class="inline-flex {{ $trigger }} shrink-0 items-center justify-center rounded-full border-2 border-ink text-ink transition-transform duration-150 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
-        <span class="sr-only">{{ __('Theme') }}</span>
-
         <x-ui.theme-icon name="moon" class="{{ $triggerIcon }} dark:hidden" />
         <x-ui.theme-icon name="sun" class="hidden {{ $triggerIcon }} dark:block" />
-    </button>
+    </x-ui.icon-button>
 
     <div
         x-cloak

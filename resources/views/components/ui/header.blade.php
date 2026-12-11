@@ -2,6 +2,7 @@
     $home = rtrim(route('home'), '/').'/';
 
     $links = [
+        ['label' => __('Home'), 'href' => route('home'), 'current' => request()->routeIs('home')],
         ['label' => __('Work'), 'href' => route('projects'), 'current' => request()->routeIs('projects')],
         ['label' => __('Writing'), 'href' => route('writing'), 'current' => request()->routeIs('writing')],
         ['label' => __('About'), 'href' => $home.'#about', 'current' => false],

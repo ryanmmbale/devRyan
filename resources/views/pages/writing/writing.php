@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Post;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -14,7 +15,7 @@ new #[Layout('layouts::site')] #[Title('Writing')] class extends Component
     public function with(): array
     {
         return [
-            'posts' => config('portfolio.posts'),
+            'posts' => Post::query()->published()->get(),
         ];
     }
 };

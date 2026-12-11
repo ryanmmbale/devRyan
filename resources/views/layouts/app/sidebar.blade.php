@@ -11,24 +11,34 @@
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
-                <flux:sidebar.group :heading="__('Platform')" class="grid">
-                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        {{ __('Dashboard') }}
+                <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
+                    {{ __('Dashboard') }}
+                </flux:sidebar.item>
+            </flux:sidebar.nav>
+
+            <flux:sidebar.nav>
+                <flux:sidebar.group :heading="__('Content')" class="grid">
+                    <flux:sidebar.item icon="pencil-square" :href="route('admin.posts')" :current="request()->routeIs('admin.posts*')" wire:navigate>
+                        {{ __('Writing') }}
+                    </flux:sidebar.item>
+
+                    <flux:sidebar.item icon="folder-git-2" :href="route('admin.projects')" :current="request()->routeIs('admin.projects*')" wire:navigate>
+                        {{ __('Work') }}
                     </flux:sidebar.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
-            <flux:spacer />
-
             <flux:sidebar.nav>
-                <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                    {{ __('Repository') }}
-                </flux:sidebar.item>
-
-                <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                    {{ __('Documentation') }}
-                </flux:sidebar.item>
+                <flux:sidebar.group :heading="__('Site')" class="grid">
+                    <flux:sidebar.item icon="document-text" :href="route('admin.pages')" :current="request()->routeIs('admin.pages')" wire:navigate>
+                        {{ __('Pages') }}
+                    </flux:sidebar.item>
+                </flux:sidebar.group>
             </flux:sidebar.nav>
+
+
+
+            <flux:spacer />
 
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>
@@ -36,13 +46,33 @@
         <flux:header class="border-b border-line bg-surface">
             <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
+            <x-ui.breadcrumbs class="max-sm:hidden" />
+
             <flux:spacer />
 
-            <x-ui.theme-toggle size="sm" class="me-2" />
+            <div class="flex items-center gap-2">
+                <x-ui.search size="sm" />
+
+                <x-ui.icon-button
+                    :href="route('home')"
+                    target="_blank"
+                    rel="noopener"
+                    size="sm"
+                    :label="__('Preview the site')"
+                >
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 4h6v6M20 4l-8 8" />
+                        <path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+                    </svg>
+                </x-ui.icon-button>
+
+                <x-ui.theme-toggle size="sm" />
+            </div>
 
             <flux:dropdown position="top" align="end" class="lg:hidden">
                 <flux:profile
                     :initials="auth()->user()->initials()"
+                    :avatar="auth()->user()->avatarUrl()"
                     icon-trailing="chevron-down"
                 />
 
@@ -53,6 +83,7 @@
                                 <flux:avatar
                                     :name="auth()->user()->name"
                                     :initials="auth()->user()->initials()"
+                                    :src="auth()->user()->avatarUrl()"
                                 />
 
                                 <div class="grid flex-1 text-start text-sm leading-tight">

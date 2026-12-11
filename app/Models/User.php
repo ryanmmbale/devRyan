@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Actions\PublicFileUrl;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
@@ -46,6 +48,28 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Public URL for the uploaded avatar, or null to fall back to initials.
+     */
+    public function avatarUrl(): ?string
+    {
+        return app(PublicFileUrl::class)($this->avatar_path);
+    }
+
+    /**
+     * Replace the avatar, deleting whatever it supersedes.
+     */
+    public function setAvatar(?string $path): void
+    {
+        $previous = $this->avatar_path;
+
+        $this->forceFill(['avatar_path' => $path])->save();
+
+        if (filled($previous) && $previous !== $path) {
+            Storage::disk('public')->delete($previous);
+        }
     }
 
     /**
