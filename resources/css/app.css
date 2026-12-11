@@ -334,3 +334,50 @@ select:focus[data-flux-control] {
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
+
+/*
+|--------------------------------------------------------------------------
+| Error mascot
+|--------------------------------------------------------------------------
+| Idle animation for the character on the error pages. Every rule stops under
+| prefers-reduced-motion — the drawing still reads without any of it.
+*/
+
+.mascot-bob      { transform-box: fill-box; transform-origin: 50% 100%; animation: mascot-bob .5s ease-in-out infinite alternate; }
+.mascot-wail     { transform-box: fill-box; transform-origin: 50% 0%;   animation: mascot-wail .5s ease-in-out infinite alternate; }
+.mascot-arm-l    { transform-box: fill-box; transform-origin: 100% 100%; animation: mascot-flail-l .25s ease-in-out infinite alternate; }
+.mascot-arm-r    { transform-box: fill-box; transform-origin: 0% 100%;   animation: mascot-flail-r .25s ease-in-out infinite alternate; }
+.mascot-flow     { stroke-dasharray: 10 14; animation: mascot-flow .4s linear infinite; }
+.mascot-drop     { transform-box: fill-box; animation: mascot-drip .8s ease-in infinite; }
+.mascot-drop.d2  { animation-delay: .27s; }
+.mascot-drop.d3  { animation-delay: .54s; }
+.mascot-shadow   { transform-box: fill-box; transform-origin: 50% 50%; animation: mascot-shadow .5s ease-in-out infinite alternate; }
+.mascot-spin     { transform-box: fill-box; transform-origin: 50% 50%; animation: mascot-spin 1.4s linear infinite; }
+.mascot-snore    { transform-box: fill-box; transform-origin: 0% 100%; animation: mascot-snore 2.4s ease-in-out infinite; }
+.mascot-snore.z2 { animation-delay: .8s; }
+.mascot-snore.z3 { animation-delay: 1.6s; }
+.mascot-spark    { transform-box: fill-box; transform-origin: 50% 100%; animation: mascot-spark .6s steps(2) infinite; }
+.mascot-spark.s2 { animation-delay: .2s; }
+.mascot-spark.s3 { animation-delay: .4s; }
+.mascot-tick     { transform-box: fill-box; transform-origin: 50% 50%; animation: mascot-tick 2s steps(8) infinite; }
+.mascot-sway     { transform-box: fill-box; transform-origin: 50% 100%; animation: mascot-sway 1.6s ease-in-out infinite alternate; }
+
+@keyframes mascot-bob    { from { transform: translateY(0) scale(1, 1); }   to { transform: translateY(-8px) scale(1.02, .97); } }
+@keyframes mascot-wail   { from { transform: scale(1, .8); }                to { transform: scale(1.08, 1.15); } }
+@keyframes mascot-flail-l{ from { transform: rotate(-14deg); }              to { transform: rotate(16deg); } }
+@keyframes mascot-flail-r{ from { transform: rotate(14deg); }               to { transform: rotate(-16deg); } }
+@keyframes mascot-flow   { to { stroke-dashoffset: -24; } }
+@keyframes mascot-drip   { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx, 0), 40px) scale(1); opacity: 0; } }
+@keyframes mascot-shadow { from { transform: scale(1); }                    to { transform: scale(.9); } }
+@keyframes mascot-spin   { to { transform: rotate(360deg); } }
+@keyframes mascot-snore  { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 20% { opacity: .9; } 100% { transform: translate(18px, -34px) scale(1.1); opacity: 0; } }
+@keyframes mascot-spark  { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+@keyframes mascot-tick   { to { transform: rotate(360deg); } }
+@keyframes mascot-sway   { from { transform: rotate(-4deg); }               to { transform: rotate(4deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    [class^='mascot-'],
+    [class*=' mascot-'] {
+        animation: none !important;
+    }
+}
