@@ -51,7 +51,7 @@
             <p class="mt-3 text-sm leading-relaxed text-muted">{{ __('Nothing left — every placeholder has been written.') }}</p>
         @else
             <p class="mt-2 text-sm leading-relaxed text-muted">
-                {{ __('Showing live on the site. Edit in config/portfolio.php.') }}
+                {{ __('Showing live on the site. Edit under Pages.') }}
             </p>
 
             <ul class="mt-3 max-h-72 list-none space-y-2 overflow-y-auto p-0">

@@ -308,3 +308,29 @@ select:focus[data-flux-control] {
     border-top: 1px solid var(--line);
     margin-block: 2.5em;
 }
+
+/*
+|--------------------------------------------------------------------------
+| Flux controls
+|--------------------------------------------------------------------------
+| Flux keeps its behaviour and accessibility; these only nudge its shapes
+| toward the site's language — pill buttons, softer fields, our hairline —
+| so the admin reads as the same product rather than a stock dashboard.
+*/
+
+[data-flux-button] {
+    border-radius: 9999px;
+}
+
+[data-flux-control]:where(input, textarea, select),
+[data-flux-input],
+[data-flux-select-button] {
+    border-radius: 0.75rem;
+}
+
+[data-flux-field] [data-flux-label] {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}

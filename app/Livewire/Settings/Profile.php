@@ -10,11 +10,19 @@ use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Title;
 use Livewire\Component;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Livewire\WithFileUploads;
 
 #[Title('Profile settings')]
 class Profile extends Component
 {
     use ProfileValidationRules;
+    use WithFileUploads;
+
+    /**
+     * A pending upload, held until it is saved or discarded.
+     */
+    public ?TemporaryUploadedFile $avatar = null;
 
     public string $name = '';
 
@@ -51,6 +59,36 @@ class Profile extends Component
         $user->save();
 
         Flux::toast(variant: 'success', text: __('Profile updated.'));
+    }
+
+    /**
+     * Store the pending upload as the user's avatar.
+     */
+    public function saveAvatar(): void
+    {
+        $this->validate([
+            'avatar' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+        ]);
+
+        $path = $this->avatar->store('avatars', 'public');
+
+        Auth::user()->setAvatar($path);
+
+        $this->reset('avatar');
+
+        Flux::toast(variant: 'success', text: __('Photo updated.'));
+    }
+
+    /**
+     * Drop the avatar and go back to initials.
+     */
+    public function removeAvatar(): void
+    {
+        Auth::user()->setAvatar(null);
+
+        $this->reset('avatar');
+
+        Flux::toast(variant: 'success', text: __('Photo removed.'));
     }
 
     /**
