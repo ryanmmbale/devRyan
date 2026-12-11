@@ -1,13 +1,13 @@
 <div>
     {{-- Hero --}}
     <x-ui.hero>
-        <x-ui.eyebrow>{{ $site['profile.role'] }} · {{ $site['profile.location'] }}</x-ui.eyebrow>
+        <x-ui.eyebrow>{{ $site->get('profile.role') }} · {{ $site->get('profile.location') }}</x-ui.eyebrow>
 
         <x-ui.heading :level="1" size="hero" class="max-w-[1060px]">
-            {{ $site['hero.headline'] }} <x-ui.script>{{ $site['hero.accent'] }}</x-ui.script>
+            {{ $site->get('hero.headline') }} <x-ui.script>{{ $site->get('hero.accent') }}</x-ui.script>
         </x-ui.heading>
 
-        <p class="max-w-[620px] text-[1.1875rem] leading-relaxed">{{ $site['hero.intro'] }}</p>
+        <p class="max-w-[620px] text-[1.1875rem] leading-relaxed">{{ $site->get('hero.intro') }}</p>
 
         <div class="flex flex-wrap gap-3">
             <x-ui.button href="#work">{{ __('See my work') }}</x-ui.button>
@@ -15,7 +15,7 @@
         </div>
 
         <x-slot:tools>
-            @foreach ($site['tools'] ?? [] as $tool)
+            @foreach ($site->get('tools', []) as $tool)
                 <span>{{ $tool }}</span>
             @endforeach
         </x-slot:tools>
@@ -80,25 +80,43 @@
 
     {{-- About --}}
     <x-ui.section id="about" tone="crimson">
-        <x-ui.heading :level="2" class="mb-10">{{ __('About') }} <x-ui.script>{{ __('me') }}</x-ui.script></x-ui.heading>
+        @if ($photo)
+            <img
+                src="{{ $photo }}"
+                alt="{{ $site->get('profile.name') }}"
+                class="mb-8 size-32 rounded-full border-2 border-line object-cover sm:size-40"
+            >
+        @endif
+
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-5">
+            <x-ui.heading :level="2">{{ __('About') }} <x-ui.script>{{ __('me') }}</x-ui.script></x-ui.heading>
+
+            @if ($cvUrl)
+                {{-- Drive decides who can open it; anyone else gets its own
+                     request-access screen, which is the intent. --}}
+                <x-ui.button :href="$cvUrl" variant="outline" target="_blank" rel="noopener">
+                    {{ __('View CV') }}
+                </x-ui.button>
+            @endif
+        </div>
 
         <div class="flex flex-wrap gap-4">
             <x-ui.tile class="flex flex-[2_1_520px] flex-col gap-4">
-                @foreach ($site['about.paragraphs'] ?? [] as $paragraph)
+                @foreach ($site->get('about.paragraphs', []) as $paragraph)
                     <p class="text-[1.1875rem] leading-[1.65]">{{ $paragraph }}</p>
                 @endforeach
             </x-ui.tile>
 
             <x-ui.tile tone="orange" class="flex flex-[1_1_280px] flex-col justify-between gap-4">
                 <x-ui.eyebrow>{{ __('Now building') }}</x-ui.eyebrow>
-                <x-ui.heading :level="3" size="tile">{{ $site['profile.now_building'] }}</x-ui.heading>
+                <x-ui.heading :level="3" size="tile">{{ $site->get('profile.now_building') }}</x-ui.heading>
             </x-ui.tile>
 
             <x-ui.tile class="flex flex-[1_1_260px] flex-col gap-4">
                 <x-ui.eyebrow>{{ __('Stack') }}</x-ui.eyebrow>
 
                 <div class="flex flex-wrap gap-2">
-                    @foreach ($site['stack'] ?? [] as $item)
+                    @foreach ($site->get('stack', []) as $item)
                         <x-ui.chip>{{ $item }}</x-ui.chip>
                     @endforeach
                 </div>
@@ -106,13 +124,13 @@
 
             <x-ui.tile tone="paper" class="flex flex-[1_1_260px] flex-col justify-between gap-3">
                 <x-ui.eyebrow>{{ __('Based in') }}</x-ui.eyebrow>
-                <x-ui.heading :level="3" size="tile-lg">{{ $site['profile.location'] }}</x-ui.heading>
-                <p class="font-mono text-sm text-muted">{{ $site['profile.timezone'] }}</p>
+                <x-ui.heading :level="3" size="tile-lg">{{ $site->get('profile.location') }}</x-ui.heading>
+                <p class="font-mono text-sm text-muted">{{ $site->get('profile.timezone') }}</p>
             </x-ui.tile>
 
             <x-ui.tile class="flex flex-[1_1_260px] flex-col justify-between gap-3">
                 <x-ui.eyebrow>{{ __('Open to') }}</x-ui.eyebrow>
-                <p class="text-xl font-semibold leading-snug text-ink">{{ $site['profile.open_to'] }}</p>
+                <p class="text-xl font-semibold leading-snug text-ink">{{ $site->get('profile.open_to') }}</p>
             </x-ui.tile>
         </div>
     </x-ui.section>
@@ -121,16 +139,16 @@
     <x-ui.section id="contact">
         <div class="flex flex-col gap-7">
             <x-ui.heading :level="2" size="display">
-                {{ $site['contact.headline'] }} <x-ui.script>{{ $site['contact.accent'] }}</x-ui.script>
+                {{ $site->get('contact.headline') }} <x-ui.script>{{ $site->get('contact.accent') }}</x-ui.script>
             </x-ui.heading>
 
             <a
-                href="mailto:{{ $site['profile.email'] }}"
+                href="mailto:{{ $site->get('profile.email') }}"
                 class="self-start text-[clamp(1.375rem,2.6vw,2rem)] font-semibold text-ink underline decoration-orange decoration-4 underline-offset-8"
-            >{{ $site['profile.email'] }}</a>
+            >{{ $site->get('profile.email') }}</a>
 
             <div class="flex flex-wrap gap-2.5">
-                @foreach ($site['socials'] ?? [] as $social)
+                @foreach ($site->get('socials', []) as $social)
                     <x-ui.pill :href="$social['url']" size="md">{{ $social['label'] }}</x-ui.pill>
                 @endforeach
             </div>

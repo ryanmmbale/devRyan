@@ -9,9 +9,7 @@
     <x-ui.page-header :eyebrow="__('Dashboard')" size="item">
         {{ __('Welcome back,') }} <x-ui.script>{{ str($site['profile.name'] ?? '')->before(' ') }}</x-ui.script>
 
-        <x-slot:actions>
-            <x-ui.pill :href="route('home')" size="md">{{ __('View site') }} &rarr;</x-ui.pill>
-        </x-slot:actions>
+
     </x-ui.page-header>
 
     <x-ui.bento>
@@ -43,7 +41,7 @@
             <x-ui.eyebrow>{{ __('Content') }}</x-ui.eyebrow>
 
             <p class="text-[1.0625rem] leading-relaxed">
-                {{ __('Copy for the public site is edited under Pages. Anything still wrapped in square brackets is a placeholder waiting to be written.') }}
+                {{ __('Hero, about, contact and the footer are edited under Pages. Projects and posts have their own screens.') }}
             </p>
 
             <div class="flex flex-wrap gap-2">
