@@ -1,6 +1,6 @@
 @php
     $profile = config('portfolio.profile');
-    $projects = config('portfolio.projects');
+    $projects = App\Models\Project::query()->published()->count();
     $posts = App\Models\Post::query()->count();
     $drafts = App\Models\Post::query()->whereNull('published_at')->count();
 @endphp
@@ -15,7 +15,7 @@
     </x-ui.page-header>
 
     <x-ui.bento>
-        <x-ui.stat :label="__('Projects')" :value="count($projects)" :meta="__('on the work page')" />
+        <x-ui.stat :label="__('Projects')" :value="$projects" :meta="__('on the work page')" />
 
         <x-ui.stat
             :label="__('Posts')"

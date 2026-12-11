@@ -56,8 +56,8 @@
                 <flux:command.item :href="$page['href']" :icon="$page['icon']">{{ $page['label'] }}</flux:command.item>
             @endforeach
 
-            @foreach (config('portfolio.projects') as $project)
-                <flux:command.item :href="route('projects')" icon="folder-git-2">{{ $project['name'] }}</flux:command.item>
+            @foreach (App\Models\Project::query()->published()->get() as $project)
+                <flux:command.item :href="route('admin.projects.edit', $project)" icon="folder-git-2">{{ $project->name }}</flux:command.item>
             @endforeach
 
             <flux:command.empty>{{ __('Nothing matches that.') }}</flux:command.empty>

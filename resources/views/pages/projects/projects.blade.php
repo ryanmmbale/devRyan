@@ -14,17 +14,21 @@
     </x-ui.masthead>
 
     <x-ui.section tone="crimson">
-        <ol class="m-0 list-none border-t border-line p-0">
-            @foreach ($projects as $index => $project)
-                <x-ui.work-item
-                    :index="$index + 1"
-                    :name="$project['name']"
-                    :summary="$project['summary']"
-                    :stack="$project['stack']"
-                    :href="$project['url']"
-                />
-            @endforeach
-        </ol>
+        @if ($projects->isNotEmpty())
+            <ol class="m-0 list-none border-t border-line p-0">
+                @foreach ($projects as $index => $project)
+                    <x-ui.work-item
+                        :index="$index + 1"
+                        :name="$project->name"
+                        :summary="$project->summary"
+                        :stack="$project->stack"
+                        :href="$project->url"
+                    />
+                @endforeach
+            </ol>
+        @else
+            <p class="text-[1.1875rem] leading-relaxed text-muted">{{ __('Nothing here yet.') }}</p>
+        @endif
     </x-ui.section>
 
     <x-ui.section>

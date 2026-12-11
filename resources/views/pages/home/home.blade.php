@@ -35,10 +35,10 @@
             @foreach ($projects as $index => $project)
                 <x-ui.work-item
                     :index="$index + 1"
-                    :name="$project['name']"
-                    :summary="$project['summary']"
-                    :stack="$project['stack']"
-                    :href="$project['url']"
+                    :name="$project->name"
+                    :summary="$project->summary"
+                    :stack="$project->stack"
+                    :href="$project->url"
                 />
             @endforeach
         </ol>

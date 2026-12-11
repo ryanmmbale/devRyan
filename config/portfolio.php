@@ -50,38 +50,6 @@ return [
         ['label' => 'X', 'url' => '#'],
     ],
 
-    'projects' => [
-        [
-            'name' => 'NEXUS',
-            'summary' => 'Identity and access management platform — roles, permissions and approval workflows.',
-            'stack' => 'Laravel · MySQL',
-            'url' => null,
-        ],
-        [
-            'name' => 'Herspace',
-            'summary' => 'E-commerce marketplace for women.',
-            'stack' => 'Cross-platform',
-            'url' => null,
-        ],
-        [
-            'name' => 'Spotlight',
-            'summary' => 'A platform for showcasing sponsors.',
-            'stack' => 'Web',
-            'url' => null,
-        ],
-        [
-            'name' => 'Luyah Nation',
-            'summary' => 'Learning and preserving the Luhya language.',
-            'stack' => '[STACK]',
-            'url' => null,
-        ],
-        [
-            'name' => 'Shiraho Development Forum',
-            'summary' => '[One line on what it does]',
-            'stack' => 'New',
-            'url' => null,
-        ],
-    ],
 
 
 ];
