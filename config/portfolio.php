@@ -83,28 +83,5 @@ return [
         ],
     ],
 
-    'posts' => [
-        [
-            'title' => '[Post title]',
-            'summary' => '[One-line summary of the post]',
-            'date' => '[Date]',
-            'reading_time' => '[x] min read',
-            'url' => null,
-        ],
-        [
-            'title' => '[Post title]',
-            'summary' => '[One-line summary of the post]',
-            'date' => '[Date]',
-            'reading_time' => '[x] min read',
-            'url' => null,
-        ],
-        [
-            'title' => '[Post title]',
-            'summary' => '[One-line summary of the post]',
-            'date' => '[Date]',
-            'reading_time' => '[x] min read',
-            'url' => null,
-        ],
-    ],
 
 ];

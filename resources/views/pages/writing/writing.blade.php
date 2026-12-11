@@ -8,15 +8,16 @@
     </x-ui.masthead>
 
     <x-ui.section>
-        @if (filled($posts))
+        @if ($posts->isNotEmpty())
             <div class="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))]">
                 @foreach ($posts as $post)
                     <x-ui.post-card
-                        :title="$post['title']"
-                        :summary="$post['summary']"
-                        :date="$post['date']"
-                        :reading-time="$post['reading_time']"
-                        :href="$post['url']"
+                        :title="$post->title"
+                        :summary="$post->summary()"
+                        :date="$post->published_at?->format('j M Y')"
+                        :reading-time="trans_choice('{1}:count min read|[2,*]:count min read', $post->reading_minutes, ['count' => $post->reading_minutes])"
+                        :href="route('post', $post)"
+                        wire:navigate
                     />
                 @endforeach
             </div>

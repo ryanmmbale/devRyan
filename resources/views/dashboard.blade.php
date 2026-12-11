@@ -1,9 +1,8 @@
 @php
     $profile = config('portfolio.profile');
     $projects = config('portfolio.projects');
-    $posts = config('portfolio.posts');
-
-    $drafts = collect($posts)->filter(fn (array $post): bool => str_starts_with($post['title'], '['))->count();
+    $posts = App\Models\Post::query()->count();
+    $drafts = App\Models\Post::query()->whereNull('published_at')->count();
 @endphp
 
 <x-layouts::app :title="__('Dashboard')">
@@ -20,8 +19,8 @@
 
         <x-ui.stat
             :label="__('Posts')"
-            :value="count($posts)"
-            :meta="$drafts > 0 ? __(':count still placeholder', ['count' => $drafts]) : __('all written')"
+            :value="$posts"
+            :meta="$drafts > 0 ? __(':count in draft', ['count' => $drafts]) : __('all published')"
         />
 
         <x-ui.stat

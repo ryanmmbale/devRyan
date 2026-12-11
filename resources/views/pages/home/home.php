@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Post;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -21,7 +22,7 @@ new #[Layout('layouts::site')] class extends Component
             'stack' => config('portfolio.stack'),
             'socials' => config('portfolio.socials'),
             'projects' => config('portfolio.projects'),
-            'posts' => config('portfolio.posts'),
+            'posts' => Post::query()->published()->take(3)->get(),
         ];
     }
 };
