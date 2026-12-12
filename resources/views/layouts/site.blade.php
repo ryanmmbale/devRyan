@@ -18,5 +18,7 @@
         </main>
 
         <x-ui.footer />
+
+        <x-ui.bottom-nav />
     </body>
 </html>
