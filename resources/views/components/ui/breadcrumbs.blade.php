@@ -28,7 +28,7 @@
 
 @if ($trail)
     <nav aria-label="{{ __('Breadcrumb') }}" {{ $attributes->class(['min-w-0']) }}>
-        <ol class="flex items-center gap-2 font-mono text-eyebrow uppercase tracking-eyebrow text-muted">
+        <ol class="flex items-center gap-2 font-label text-eyebrow uppercase tracking-eyebrow text-muted">
             @foreach ($trail as $crumb)
                 @if (! $loop->first)
                     <li aria-hidden="true" class="text-muted/60">/</li>

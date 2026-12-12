@@ -48,7 +48,7 @@
 
                 <div class="flex flex-col gap-1">
                     <x-ui.eyebrow>{{ __('Position') }}</x-ui.eyebrow>
-                    <p class="font-mono text-sm text-muted">{{ __('Reorder from the list') }}</p>
+                    <p class="font-label text-sm text-muted">{{ __('Reorder from the list') }}</p>
                 </div>
             @endif
 

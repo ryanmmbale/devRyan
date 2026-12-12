@@ -25,7 +25,7 @@
     @if ($code)
         <g aria-hidden="true">
             <rect x="232" y="282" width="64" height="42" rx="5" fill="#7A0B10" stroke="#2A0A0B" stroke-width="4" transform="rotate(-8 264 303)" />
-            <text x="264" y="310" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="18" fill="#FFF7F0" transform="rotate(-8 264 303)">{{ $code }}</text>
+            <text x="264" y="310" text-anchor="middle" class="font-display" font-size="18" fill="#FFF7F0" transform="rotate(-8 264 303)">{{ $code }}</text>
             <rect x="224" y="324" width="80" height="9" rx="4" fill="#E4D6C8" stroke="#2A0A0B" stroke-width="4" />
         </g>
     @endif
@@ -186,9 +186,9 @@
             <circle class="mascot-drop d2" style="--dx:18px" cx="282" cy="208" r="4" fill="#F5A27A" />
             <circle class="mascot-drop d3" style="--dx:4px" cx="278" cy="210" r="4" fill="#F5A27A" />
         @elseif ($mood === 'sleep')
-            <text class="mascot-snore" x="232" y="76" font-family="Anton, Impact, sans-serif" font-size="26" fill="#7A0B10">z</text>
-            <text class="mascot-snore z2" x="244" y="58" font-family="Anton, Impact, sans-serif" font-size="20" fill="#7A0B10">z</text>
-            <text class="mascot-snore z3" x="254" y="42" font-family="Anton, Impact, sans-serif" font-size="15" fill="#7A0B10">z</text>
+            <text class="mascot-snore font-display" x="232" y="76" font-size="26" fill="#7A0B10">z</text>
+            <text class="mascot-snore z2 font-display" x="244" y="58" font-size="20" fill="#7A0B10">z</text>
+            <text class="mascot-snore z3 font-display" x="254" y="42" font-size="15" fill="#7A0B10">z</text>
         @elseif ($mood === 'panic')
             <path class="mascot-spark" d="M160 6 L168 24 L152 24 Z" fill="#E86A33" stroke="#2A0A0B" stroke-width="3" stroke-linejoin="round" />
             <path class="mascot-spark s2" d="M104 20 L116 34 L100 38 Z" fill="#E86A33" stroke="#2A0A0B" stroke-width="3" stroke-linejoin="round" />

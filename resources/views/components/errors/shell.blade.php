@@ -75,7 +75,7 @@
             </main>
 
             <footer class="border-t border-line">
-                <x-ui.container class="flex flex-wrap justify-between gap-3 py-5 font-mono text-eyebrow text-muted">
+                <x-ui.container class="flex flex-wrap justify-between gap-3 py-5 font-label text-eyebrow font-semibold tabular-nums text-muted">
                     <span>&copy; {{ now()->year }} {{ config('app.name') }}</span>
                     <span>{{ __('Error') }} {{ $code }}</span>
                 </x-ui.container>

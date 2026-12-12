@@ -125,7 +125,7 @@
             <x-ui.tile tone="paper" class="flex flex-[1_1_260px] flex-col justify-between gap-3">
                 <x-ui.eyebrow>{{ __('Based in') }}</x-ui.eyebrow>
                 <x-ui.heading :level="3" size="tile-lg">{{ $site->get('profile.location') }}</x-ui.heading>
-                <p class="font-mono text-sm text-muted">{{ $site->get('profile.timezone') }}</p>
+                <p class="font-label text-sm tabular-nums text-muted">{{ $site->get('profile.timezone') }}</p>
             </x-ui.tile>
 
             <x-ui.tile class="flex flex-[1_1_260px] flex-col justify-between gap-3">

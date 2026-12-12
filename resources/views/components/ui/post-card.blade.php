@@ -19,7 +19,7 @@
     ]) }}
 >
     @if ($meta)
-        <span class="font-mono text-eyebrow text-muted">{{ implode(' · ', $meta) }}</span>
+        <span class="font-label text-eyebrow font-semibold tabular-nums text-muted">{{ implode(' · ', $meta) }}</span>
     @endif
 
     <x-ui.heading :level="3" size="card" class="group-hover:underline">{{ $title }}</x-ui.heading>
