@@ -210,7 +210,7 @@
                         <flux:input
                             wire:model="text.profile.name"
                             :label="__('Copyright name')"
-                            :description="__('Shown as © :year :name.', ['year' => now()->year, 'name' => $text['profile.name'] ?: '—'])"
+                            :description="__('Shown as © :year :name.', ['year' => now()->year, 'name' => data_get($text, 'profile.name') ?: '—'])"
                         />
                     </x-ui.tile>
                 </x-ui.bento>

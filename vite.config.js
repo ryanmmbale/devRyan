@@ -17,7 +17,7 @@ const typefaces = {
     'Inter': [400, 500, 600],          // --font-sans    body, UI
     'Anton': [400],                    // --font-display headlines
     'Pinyon Script': [400],            // --font-script  accent words
-    'Fraunces': [500, 600],            // --font-label   eyebrows, meta
+    'Changa': [400, 600],              // --font-label   eyebrows, meta
 };
 
 export default defineConfig({
