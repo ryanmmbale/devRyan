@@ -2,9 +2,9 @@
     <div class="flex flex-col gap-2.5">
         <x-ui.logo :height="22" class="self-start" />
 
-        <h1 class="m-0 font-display text-[2.75rem] font-normal uppercase leading-none tracking-[0.01em] text-ink">
+        <h1 class="m-0 font-display text-[2.75rem] font-normal uppercase leading-none tracking-[0.01em] text-ink lg:text-[3.25rem]">
             {{ __('Log in') }}
-            <x-ui.script class="text-[2.5rem]">{{ __('welcome back') }}</x-ui.script>
+            <x-ui.script class="text-[2.5rem] lg:text-[3rem]">{{ __('welcome back') }}</x-ui.script>
         </h1>
     </div>
 
