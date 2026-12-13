@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dev Ryan">
+  <style>
+    .ground { fill: #FFFFFF; }
+    @media (prefers-color-scheme: dark) { .ground { fill: #000000; } }
+  </style>
+  <rect class="ground" width="64" height="64" rx="13"/>
+  <path fill="#7A0B10" d="M8.96 12.8L55.04 12.8L55.04 32.58L52.93 35.07L49.86 36.61L42.18 36.8L55.04 49.66L55.04 51.2L42.18 51.2L27.97 36.8L17.6 36.8L17.6 51.2L8.96 51.2L8.96 27.2L44.48 27.2L45.82 26.43L46.59 24.9L46.59 21.63L14.72 21.44L12.22 20.48L9.54 17.98L8.96 17.02Z"/>
+</svg>

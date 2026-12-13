@@ -3,6 +3,7 @@
 namespace App\Livewire\Admin;
 
 use App\Actions\PublicFileUrl;
+use Illuminate\Support\Arr;
 use App\Models\Setting;
 use Flux\Flux;
 use Illuminate\Support\Facades\Storage;
@@ -54,8 +55,11 @@ class Pages extends Component
 
     public function mount(): void
     {
+        // wire:model="text.hero.headline" binds $text['hero']['headline'], so
+        // the form state is nested and only flattened back to dotted setting
+        // keys on save. Writing flat keys here would be shadowed by binding.
         foreach (self::TEXT_KEYS as $key) {
-            $this->text[$key] = (string) Setting::value($key, '');
+            data_set($this->text, $key, (string) Setting::value($key, ''));
         }
 
         $this->tools = Setting::list('tools');
@@ -179,7 +183,7 @@ class Pages extends Component
         $this->validate();
 
         Setting::putMany([
-            ...$this->text,
+            ...Arr::dot($this->text),
             'tools' => array_values(array_filter($this->tools, filled(...))),
             'stack' => array_values(array_filter($this->stack, filled(...))),
             'about.paragraphs' => array_values(array_filter($this->about, filled(...))),

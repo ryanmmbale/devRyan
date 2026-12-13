@@ -111,11 +111,26 @@
 | surface contexts above re-point a token for their own subtree.
 */
 
+/*
+|--------------------------------------------------------------------------
+| Typefaces
+|--------------------------------------------------------------------------
+| Four roles, four tokens. Nothing anywhere else should name a family — use
+| the `font-sans` / `font-display` / `font-script` / `font-label` / `font-mono`
+| utilities, or var(--font-*) in plain CSS, so a swap happens here only.
+|
+| Changing a family is two edits: the token below, and the matching entry in
+| the `typefaces` map in vite.config.js, which decides what gets downloaded.
+| `--font-mono` is the exception — system fonts, deliberately not downloaded.
+*/
+
 @theme inline {
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
     --font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
     --font-script: 'Pinyon Script', 'Apple Chancery', cursive;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-label: 'Changa', ui-sans-serif, system-ui, sans-serif;
+    /* Real code only — recovery codes, post code blocks, kbd chips. No webfont. */
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
     --color-paper: var(--paper);
     --color-surface: var(--surface);
@@ -135,7 +150,7 @@
     --color-orange: var(--orange);
     --color-on-orange: var(--on-orange);
 
-    --text-eyebrow: 0.8125rem;
+    --text-eyebrow: 1rem;
     --tracking-eyebrow: 0.12em;
     --radius-tile: 1.75rem;
     --radius-card: 1.25rem;
@@ -236,7 +251,7 @@ select:focus[data-flux-control] {
 .prose-site h2,
 .prose-site h3,
 .prose-site h4 {
-    font-family: 'Anton', 'Arial Narrow', Impact, sans-serif;
+    font-family: var(--font-display);
     font-weight: 400;
     text-transform: uppercase;
     letter-spacing: 0.01em;
@@ -277,7 +292,7 @@ select:focus[data-flux-control] {
 }
 
 .prose-site code {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: var(--font-mono);
     font-size: 0.875em;
     background: var(--surface);
     border: 1px solid var(--line);
@@ -329,8 +344,124 @@ select:focus[data-flux-control] {
 }
 
 [data-flux-field] [data-flux-label] {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.75rem;
+    font-family: var(--font-label);
+    font-size: 0.8125rem;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Error mascot
+|--------------------------------------------------------------------------
+| Idle animation for the character on the error pages. Every rule stops under
+| prefers-reduced-motion — the drawing still reads without any of it.
+*/
+
+.mascot-bob      { transform-box: fill-box; transform-origin: 50% 100%; animation: mascot-bob .5s ease-in-out infinite alternate; }
+.mascot-wail     { transform-box: fill-box; transform-origin: 50% 0%;   animation: mascot-wail .5s ease-in-out infinite alternate; }
+.mascot-arm-l    { transform-box: fill-box; transform-origin: 100% 100%; animation: mascot-flail-l .25s ease-in-out infinite alternate; }
+.mascot-arm-r    { transform-box: fill-box; transform-origin: 0% 100%;   animation: mascot-flail-r .25s ease-in-out infinite alternate; }
+.mascot-flow     { stroke-dasharray: 10 14; animation: mascot-flow .4s linear infinite; }
+.mascot-drop     { transform-box: fill-box; animation: mascot-drip .8s ease-in infinite; }
+.mascot-drop.d2  { animation-delay: .27s; }
+.mascot-drop.d3  { animation-delay: .54s; }
+.mascot-shadow   { transform-box: fill-box; transform-origin: 50% 50%; animation: mascot-shadow .5s ease-in-out infinite alternate; }
+.mascot-spin     { transform-box: fill-box; transform-origin: 50% 50%; animation: mascot-spin 1.4s linear infinite; }
+.mascot-snore    { transform-box: fill-box; transform-origin: 0% 100%; animation: mascot-snore 2.4s ease-in-out infinite; }
+.mascot-snore.z2 { animation-delay: .8s; }
+.mascot-snore.z3 { animation-delay: 1.6s; }
+.mascot-spark    { transform-box: fill-box; transform-origin: 50% 100%; animation: mascot-spark .6s steps(2) infinite; }
+.mascot-spark.s2 { animation-delay: .2s; }
+.mascot-spark.s3 { animation-delay: .4s; }
+.mascot-tick     { transform-box: fill-box; transform-origin: 50% 50%; animation: mascot-tick 2s steps(8) infinite; }
+.mascot-sway     { transform-box: fill-box; transform-origin: 50% 100%; animation: mascot-sway 1.6s ease-in-out infinite alternate; }
+
+@keyframes mascot-bob    { from { transform: translateY(0) scale(1, 1); }   to { transform: translateY(-8px) scale(1.02, .97); } }
+@keyframes mascot-wail   { from { transform: scale(1, .8); }                to { transform: scale(1.08, 1.15); } }
+@keyframes mascot-flail-l{ from { transform: rotate(-14deg); }              to { transform: rotate(16deg); } }
+@keyframes mascot-flail-r{ from { transform: rotate(14deg); }               to { transform: rotate(-16deg); } }
+@keyframes mascot-flow   { to { stroke-dashoffset: -24; } }
+@keyframes mascot-drip   { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx, 0), 40px) scale(1); opacity: 0; } }
+@keyframes mascot-shadow { from { transform: scale(1); }                    to { transform: scale(.9); } }
+@keyframes mascot-spin   { to { transform: rotate(360deg); } }
+@keyframes mascot-snore  { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 20% { opacity: .9; } 100% { transform: translate(18px, -34px) scale(1.1); opacity: 0; } }
+@keyframes mascot-spark  { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+@keyframes mascot-tick   { to { transform: rotate(360deg); } }
+@keyframes mascot-sway   { from { transform: rotate(-4deg); }               to { transform: rotate(4deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    [class^='mascot-'],
+    [class*=' mascot-'] {
+        animation: none !important;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Auth scenery
+|--------------------------------------------------------------------------
+| The night sky behind the sign-in card. Decorative only — it stops entirely
+| under prefers-reduced-motion.
+*/
+
+.sky-twinkle    { animation: sky-twinkle 2.4s ease-in-out infinite; }
+.sky-twinkle.t2 { animation-delay: 1.2s; }
+.sky-shoot      { stroke-dasharray: 120; stroke-dashoffset: 120; animation: sky-shoot 4s ease-out infinite; }
+.sky-shoot.s1   { animation-delay: 1.4s; }
+.sky-shoot.s2   { animation-delay: 2.7s; }
+
+@keyframes sky-twinkle { 50% { opacity: .25; } }
+@keyframes sky-shoot {
+    0%   { stroke-dashoffset: 120; opacity: 0; }
+    5%   { opacity: 1; }
+    22%  { stroke-dashoffset: -120; opacity: 0; }
+    100% { stroke-dashoffset: -120; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sky-twinkle,
+    .sky-shoot {
+        animation: none;
+    }
+}
+
+/*
+|--------------------------------------------------------------------------
+| Scroll feel
+|--------------------------------------------------------------------------
+| Deliberately not a scroll hijack. Libraries that take over the wheel give
+| you "smooth" at the cost of the browser's own momentum, working scrollbars,
+| find-in-page and keyboard scrolling. What actually reads as considered is
+| native scrolling plus sections that arrive rather than appear.
+*/
+
+[data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity .7s cubic-bezier(.22, 1, .36, 1),
+        transform .7s cubic-bezier(.22, 1, .36, 1);
+    will-change: opacity, transform;
+}
+
+[data-reveal][data-revealed] {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* iOS keeps momentum on the document; this stops the rubber band exposing the
+   page background behind a fixed bar. */
+body {
+    overscroll-behavior-y: none;
 }

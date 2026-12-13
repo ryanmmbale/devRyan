@@ -63,3 +63,19 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () 
         setAppearance('system');
     }
 });
+
+
+/**
+ * Register the service worker, which is what makes the site installable on
+ * Android. iOS installs without one, but keeps the offline fallback.
+ *
+ * Skipped while the Vite dev server is running: a worker sitting in front of
+ * hot module reloads causes confusing, hard-to-attribute staleness.
+ */
+if ('serviceWorker' in navigator && ! document.querySelector('script[src*=":5173"], script[src*=":5174"]')) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {
+            // An unregistered worker only costs installability, so fail quietly.
+        });
+    });
+}

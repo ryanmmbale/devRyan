@@ -3,17 +3,23 @@
     <head>
         @include('partials.head')
     </head>
-    <body class="min-h-screen bg-white antialiased dark:bg-linear-to-b dark:from-neutral-950 dark:to-neutral-900">
-        <div class="bg-background flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
-            <div class="flex w-full max-w-sm flex-col gap-2">
-                <a href="{{ route('home') }}" class="flex flex-col items-center gap-2 font-medium" wire:navigate>
-                    <x-ui.logo :height="28" class="mb-1" />
-                    <span class="sr-only">{{ config('app.name', 'Laravel') }}</span>
-                </a>
-                <div class="flex flex-col gap-6">
+    <body class="ctx-paper min-h-screen bg-crimson font-sans text-text antialiased">
+        <div class="relative flex min-h-svh items-center justify-center overflow-hidden p-4 py-12">
+            <x-auth.scenery variant="page" />
+
+            {{-- The mockup stacks the scenery above the form, which is right on a
+                 phone. Past lg that tall card floats as a chip in a lot of
+                 background, so the two halves sit side by side instead and the
+                 card becomes a landscape rectangle. --}}
+            <main class="relative w-full max-w-[440px] overflow-hidden rounded-[24px] bg-surface shadow-[0_30px_80px_rgba(20,4,5,0.45)] lg:flex lg:max-w-[940px] lg:items-stretch lg:rounded-[28px]">
+                <div class="relative h-[240px] lg:h-auto lg:w-[42%] lg:shrink-0">
+                    <x-auth.scenery variant="card" />
+                </div>
+
+                <div class="flex flex-col gap-[18px] px-9 pb-7 pt-8 lg:min-h-[540px] lg:flex-1 lg:justify-center lg:gap-5 lg:px-14 lg:py-12">
                     {{ $slot }}
                 </div>
-            </div>
+            </main>
         </div>
 
         @persist('toast')

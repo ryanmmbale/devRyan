@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline · Dev Ryan</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 2rem;
+    background: #F6F1E9; color: #3E2425;
+    font: 400 1rem/1.6 ui-sans-serif, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) { body { background: #140A0B; color: #E9DCDA; } }
+  .box { max-width: 28rem; text-align: center; }
+  h1 { margin: 0 0 .75rem; font-size: 1.75rem; color: #7A0B10; letter-spacing: .01em; }
+  @media (prefers-color-scheme: dark) { h1 { color: #FFF7F0; } }
+  p { margin: 0 0 1.75rem; }
+  a {
+    display: inline-flex; align-items: center; min-height: 52px; padding: 0 1.75rem;
+    border-radius: 999px; background: #E86A33; color: #2A0A0B;
+    font-weight: 700; text-decoration: none;
+  }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>No connection</h1>
+    <p>You're offline, so this page can't load. It'll be here when you're back.</p>
+    <a href="/">Try again</a>
+  </div>
+</body>
+</html>

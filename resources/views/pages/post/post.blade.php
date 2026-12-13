@@ -12,7 +12,7 @@
         @endif
 
         @unless ($post->isPublished())
-            <p class="font-mono text-eyebrow uppercase tracking-eyebrow text-orange">{{ __('Draft — only you can see this') }}</p>
+            <p class="font-label text-eyebrow uppercase tracking-eyebrow text-orange">{{ __('Draft — only you can see this') }}</p>
         @endunless
     </x-ui.masthead>
 

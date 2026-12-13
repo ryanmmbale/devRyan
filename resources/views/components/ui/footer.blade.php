@@ -35,7 +35,7 @@
         </div>
 
         <div class="flex flex-wrap gap-4">
-            <p class="flex flex-[3_1_480px] flex-wrap items-center justify-between gap-2 rounded-full border border-line px-8 py-5 font-mono text-eyebrow text-muted">
+            <p class="flex flex-[3_1_480px] flex-wrap items-center justify-between gap-2 rounded-full border border-line px-8 py-5 font-label text-eyebrow font-semibold tabular-nums text-muted">
                 <span>&copy; {{ now()->year }} {{ $profile->get('profile.name') }}</span>
                 <span>{{ $profile->get('profile.location') }} · {{ $profile->get('profile.timezone') }}</span>
             </p>

@@ -25,7 +25,7 @@
 
     @isset($tools)
         <div class="relative border-t border-line">
-            <x-ui.container class="flex flex-wrap gap-x-10 gap-y-3 py-5 font-mono text-sm text-muted">
+            <x-ui.container class="flex flex-wrap gap-x-10 gap-y-3 py-5 font-label text-sm font-semibold text-muted">
                 {{ $tools }}
             </x-ui.container>
         </div>

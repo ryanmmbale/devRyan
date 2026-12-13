@@ -1,54 +1,69 @@
 <x-layouts::auth :title="__('Log in')">
-    <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Log in to your account')" :description="__('Enter your email and password below to log in')" />
+    <div class="flex flex-col gap-2.5">
+        <x-ui.logo :height="22" class="self-start" />
 
-        <!-- Session Status -->
-        <x-auth-session-status class="text-center" :status="session('status')" />
-
-        <x-passkey-verify />
-
-        <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-6">
-            @csrf
-
-            <!-- Email Address -->
-            <flux:input
-                name="email"
-                :label="__('Email address')"
-                :value="old('email')"
-                type="email"
-                required
-                autofocus
-                autocomplete="email"
-                placeholder="email@example.com"
-            />
-
-            <!-- Password -->
-            <div class="relative">
-                <flux:input
-                    name="password"
-                    :label="__('Password')"
-                    type="password"
-                    required
-                    autocomplete="current-password"
-                    :placeholder="__('Password')"
-                    viewable
-                />
-
-                @if (Route::has('password.request'))
-                    <flux:link class="absolute top-0 text-sm end-0" :href="route('password.request')" wire:navigate>
-                        {{ __('Forgot your password?') }}
-                    </flux:link>
-                @endif
-            </div>
-
-            <!-- Remember Me -->
-            <flux:checkbox name="remember" :label="__('Remember me')" :checked="old('remember')" />
-
-            <div class="flex items-center justify-end">
-                <flux:button variant="primary" type="submit" class="w-full" data-test="login-button">
-                    {{ __('Log in') }}
-                </flux:button>
-            </div>
-        </form>
+        <h1 class="m-0 font-display text-[2.75rem] font-normal uppercase leading-none tracking-[0.01em] text-ink lg:text-[3.25rem]">
+            {{ __('Log in') }}
+            <x-ui.script class="text-[2.5rem] lg:text-[3rem]">{{ __('welcome back') }}</x-ui.script>
+        </h1>
     </div>
+
+    <x-auth-session-status :status="session('status')" />
+
+    <x-passkey-verify />
+
+    <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-[18px]">
+        @csrf
+
+        <x-auth.field
+            name="email"
+            type="email"
+            icon="mail"
+            :label="__('Email')"
+            :value="old('email')"
+            required
+            autofocus
+            autocomplete="username"
+        />
+
+        <x-auth.field
+            name="password"
+            type="password"
+            icon="lock"
+            :label="__('Password')"
+            required
+            autocomplete="current-password"
+        />
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 text-sm">
+                <input
+                    type="checkbox"
+                    name="remember"
+                    value="1"
+                    @checked(old('remember'))
+                    class="size-5 accent-crimson"
+                >
+                {{ __('Remember me') }}
+            </label>
+
+            @if (Route::has('password.request'))
+                <a href="{{ route('password.request') }}" wire:navigate class="inline-flex min-h-[44px] items-center text-sm font-semibold text-ink underline-offset-[3px] hover:underline">
+                    {{ __('Forgot password?') }}
+                </a>
+            @endif
+        </div>
+
+        <button
+            type="submit"
+            data-test="login-button"
+            class="min-h-[52px] cursor-pointer rounded-full border-0 bg-orange font-sans text-[1.0625rem] font-bold text-on-orange"
+        >
+            {{ __('Log in') }}
+        </button>
+    </form>
+
+    <a href="{{ route('home') }}" wire:navigate class="inline-flex min-h-[44px] items-center self-center text-sm text-muted no-underline hover:text-ink">
+        &larr; {{ __('Back to site') }}
+    </a>
 </x-layouts::auth>

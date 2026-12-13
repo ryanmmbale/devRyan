@@ -29,7 +29,7 @@
                         <flux:table.row :key="$project->id">
                             <flux:table.cell>
                                 <div class="flex items-center gap-1">
-                                    <span class="w-6 font-mono text-sm text-muted">
+                                    <span class="w-6 font-label text-sm font-semibold tabular-nums text-muted">
                                         {{ str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) }}
                                     </span>
 
@@ -63,7 +63,7 @@
                                 @endif
                             </flux:table.cell>
 
-                            <flux:table.cell class="whitespace-nowrap font-mono text-sm">{{ $project->stack ?: '—' }}</flux:table.cell>
+                            <flux:table.cell class="whitespace-nowrap font-label text-sm">{{ $project->stack ?: '—' }}</flux:table.cell>
 
                             <flux:table.cell>
                                 <flux:badge size="sm" :color="$project->isPublished() ? 'lime' : 'zinc'" inset="top bottom">

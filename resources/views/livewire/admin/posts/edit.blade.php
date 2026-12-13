@@ -52,7 +52,7 @@
             @if ($post)
                 <div class="flex flex-col gap-1">
                     <x-ui.eyebrow>{{ __('Reading time') }}</x-ui.eyebrow>
-                    <p class="font-mono text-sm text-muted">{{ $post->reading_minutes }} min &middot; {{ __('counted on save') }}</p>
+                    <p class="font-label text-sm text-muted">{{ $post->reading_minutes }} min &middot; {{ __('counted on save') }}</p>
                 </div>
             @endif
 
